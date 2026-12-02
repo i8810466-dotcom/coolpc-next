@@ -6,6 +6,7 @@ import Notice from '@/components/ui/Notice';
 import CompatibilityChecks from '@/components/review/CompatibilityChecks';
 import EstimateTable from '@/components/review/EstimateTable';
 import EstimateExport from '@/components/review/EstimateExport';
+import StickyBar from '@/components/ui/StickyBar';
 
 export const metadata = { title: '配置確認｜原價屋 COOLPC' };
 
@@ -50,7 +51,8 @@ export default function ReviewPage() {
           </Notice>
         </section>
       </main>
-      <Footer compact />
+      <Footer />
+      <StickyBar label="總計（含稅）" value="NT$ 49,420" actionLabel="匯出 PDF  ↓" actionHref="/review" />
     </>
   );
 }

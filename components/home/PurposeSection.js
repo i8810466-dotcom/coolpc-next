@@ -9,7 +9,7 @@ export default function PurposeSection() {
         <p className="mt-3 text-body text-ink-muted">不必先懂規格，從你想做的事開始。</p>
         <ul className="mt-[34px] grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {purposes.map((p) => (
-            <li key={p.no}>
+            <li key={p.no} className="last:col-span-2 md:last:col-span-1">
               <Link
                 href="/builder"
                 className={`block h-[112px] rounded-button px-4 pt-3 ${p.active ? 'bg-brand-subtle' : 'bg-page'}`}

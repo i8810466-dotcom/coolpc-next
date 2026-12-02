@@ -5,6 +5,7 @@ import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import FilterSidebar from '@/components/gpu/FilterSidebar';
 import GpuCard from '@/components/gpu/GpuCard';
+import StickyBar from '@/components/ui/StickyBar';
 import { gpuCards } from '@/lib/data';
 
 export const metadata = { title: '選擇顯示卡｜原價屋 COOLPC' };
@@ -37,7 +38,7 @@ export default function GpuPage() {
               <p className="text-body font-bold text-brand">目前配置顯示卡預算 NT$ 22,570</p>
             </div>
 
-            <ul className="mt-[26px] grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-5 grid grid-cols-1 gap-3 md:mt-[26px] md:grid-cols-2 md:gap-6 xl:grid-cols-3">
               {gpuCards.map((c) => (
                 <li key={c.model + c.brand}>
                   <GpuCard {...c} />
@@ -46,16 +47,17 @@ export default function GpuPage() {
             </ul>
 
             <p className="mt-4 text-caption text-ink-muted">產品照片、型號、價格與相容性為版型示意，非即時庫存或檢測結果。</p>
-            <Card className="mt-6 flex flex-col items-stretch gap-3 px-6 py-4 sm:h-[76px] sm:flex-row sm:items-center sm:justify-between sm:py-0">
+            <Card className="mt-6 hidden h-[76px] items-center justify-between px-6 lg:flex">
               <p className="text-h3 font-bold text-ink">目前總價&nbsp;&nbsp;NT$ 49,420</p>
-              <Button href="/builder" size="sm" className="sm:w-[228px]">
+              <Button href="/builder" size="sm" className="w-[228px]">
                 返回我的配置&nbsp;&nbsp;→
               </Button>
             </Card>
           </div>
         </section>
       </main>
-      <Footer compact />
+      <Footer />
+      <StickyBar label="目前總價" value="NT$ 49,420" actionLabel="返回我的配置  →" actionHref="/builder" />
     </>
   );
 }

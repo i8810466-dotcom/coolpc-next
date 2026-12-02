@@ -3,29 +3,31 @@ import Photo from '@/components/ui/Photo';
 import { buildRows } from '@/lib/data';
 
 /**
- * 小螢幕：縮圖 + 品名/規格 + 價格堆疊成卡片列
+ * 手機：第一行「零件名 + 英文」，第二行「縮圖 | 品名/規格 | 價格＋更換」三欄
  * md 以上：恢復 5 欄表格
  */
 function PartRow({ row }) {
   return (
     <li
-      className={`relative grid grid-cols-[60px_1fr] items-center gap-x-4 gap-y-2 px-4 py-4 md:h-[88px] md:grid-cols-[118px_74px_1fr_150px_56px] md:gap-y-0 md:px-6 md:py-0 lg:grid-cols-[118px_74px_1fr_180px_68px] ${
+      className={`relative grid grid-cols-[56px_1fr_auto] items-center gap-x-3 gap-y-2 px-4 py-4 md:h-[88px] md:grid-cols-[118px_74px_1fr_150px_56px] md:gap-x-4 md:gap-y-0 md:px-6 md:py-0 lg:grid-cols-[118px_74px_1fr_180px_68px] ${
         row.highlight ? 'bg-brand-subtle' : ''
       }`}
     >
       <span className="absolute inset-x-4 top-0 h-px bg-line md:inset-x-6" />
-      <div className="col-span-2 flex items-baseline gap-2 md:col-span-1 md:block">
+      <div className="col-span-3 flex items-baseline gap-2 md:col-span-1 md:block">
         <p className="text-body font-bold text-ink">{row.name}</p>
         <p className="text-caption text-ink-muted md:mt-1">{row.en}</p>
       </div>
-      <Photo src={row.thumb} alt={row.name} fit="contain" className="size-[60px] rounded-button" />
+      <Photo src={row.thumb} alt={row.name} fit="contain" className="size-14 rounded-button md:size-[60px]" />
       <div className="min-w-0">
-        <p className="text-body font-bold text-ink">{row.product}</p>
+        <p className="text-body font-bold leading-snug text-ink">{row.product}</p>
         <p className="mt-[2px] text-caption text-ink-muted">{row.spec}</p>
       </div>
-      <div className="col-span-2 flex items-center justify-between md:contents">
-        <p className="text-body font-bold text-ink">{row.price}</p>
-        <span className="text-body font-bold text-brand">更換</span>
+      <div className="flex flex-col items-end gap-1 md:contents">
+        <p className="whitespace-nowrap text-body font-bold text-ink">{row.price}</p>
+        <button type="button" className="-my-2 py-2 pl-3 text-body font-bold text-brand md:m-0 md:p-0">
+          更換
+        </button>
       </div>
     </li>
   );
@@ -40,7 +42,7 @@ export default function PartsTable() {
         <span>單價 / 數量 1</span>
         <span />
       </div>
-      <ul className="pt-2 md:pt-0">
+      <ul className="pt-1 md:pt-0">
         {buildRows.map((r) => (
           <PartRow key={r.name} row={r} />
         ))}

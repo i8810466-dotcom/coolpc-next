@@ -6,6 +6,7 @@ import Notice from '@/components/ui/Notice';
 import PartsTable from '@/components/builder/PartsTable';
 import BuildSummary from '@/components/builder/BuildSummary';
 import AssistanceCard from '@/components/builder/AssistanceCard';
+import StickyBar from '@/components/ui/StickyBar';
 
 export const metadata = { title: '建立配置｜原價屋 COOLPC' };
 
@@ -45,7 +46,8 @@ export default function BuilderPage() {
           </Notice>
         </section>
       </main>
-      <Footer compact />
+      <Footer />
+      <StickyBar label="目前總價" value="NT$ 49,420" actionLabel="確認我的配置  →" actionHref="/review" />
     </>
   );
 }
