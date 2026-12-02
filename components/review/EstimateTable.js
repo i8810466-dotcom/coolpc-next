@@ -20,7 +20,7 @@ export default function EstimateTable() {
       </div>
       <ul className="mt-[7px]">
         {estimateItems.map((it) => (
-          <li key={it.type} className="grid h-[52px] grid-cols-[72px_1fr_32px_64px] gap-x-2 sm:grid-cols-[134px_1fr_92px_94px] sm:gap-x-0 items-center border-t border-line text-body">
+          <li key={it.type} className="grid min-h-[52px] py-3 sm:py-0 grid-cols-[72px_1fr_32px_64px] gap-x-2 sm:grid-cols-[134px_1fr_92px_94px] sm:gap-x-0 items-center border-t border-line text-body">
             <span className="text-ink-muted">{it.type}</span>
             <span className="font-bold text-ink">{it.name}</span>
             <span className="sm:pl-4 text-ink">{it.qty}</span>

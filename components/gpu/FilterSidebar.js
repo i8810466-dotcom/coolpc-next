@@ -3,7 +3,7 @@ import { gpuFilters } from '@/lib/data';
 
 function Group({ title, children }) {
   return (
-    <div className="mt-10">
+    <div className="mt-8 lg:mt-10">
       <h3 className="text-body font-bold text-ink">{title}</h3>
       <div className="mt-4">{children}</div>
     </div>
@@ -34,6 +34,7 @@ export default function FilterSidebar() {
         <p className="mt-[10px] text-caption text-ink-muted">依目前主機板、機殼與電源篩選</p>
       </div>
 
+      <div className="md:grid md:grid-cols-2 md:gap-x-10 lg:block">
       <Group title="價格區間">
         <div className="rounded-input bg-page px-3 py-[10px] text-body text-ink">NT$ 8,000&nbsp;&nbsp;–&nbsp;&nbsp;50,000</div>
       </Group>
@@ -58,6 +59,7 @@ export default function FilterSidebar() {
         <p className="text-body text-ink-muted">顯卡長度 ≤ 400mm</p>
         <p className="mt-6 text-caption text-ink-muted">尺寸仍須由專人進一步確認。</p>
       </Group>
+      </div>
     </Card>
   );
 }
