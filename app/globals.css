@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Figma 變數（語意層，Light）— 名稱即 WEB code syntax ===== */
+:root {
+  --color-bg-page: #f4f7f8;
+  --color-bg-surface: #ffffff;
+  --color-brand-primary: #43c6ac;
+  --color-brand-subtle: #e4f6f1;
+  --color-text-primary: #182e3d;
+  --color-text-secondary: #627388;
+  --color-border: #e6ebf1;
+  --color-border-strong: #cfd8e3;
+  --color-success-text: #087657;
+  --color-success-bg: #ebf7f2;
+  --color-warning-text: #a65c13;
+  --color-warning-bg: #fff5e8;
+  --color-text-on-brand: #182e3d;
+
+  --color-dark-bg-base: #080e1a;
+  --color-dark-bg-raised: #0c1525;
+  --color-dark-bg-panel: #101b2b;
+  --color-dark-text-primary: #ffffff;
+  --color-dark-text-strong: #d1dfef;
+  --color-dark-text-secondary: #a9b8cd;
+  --color-dark-border: #46566c;
+
+  --font-size-h1: 40px;
+  --font-size-h2: 28px;
+  --font-size-h3: 20px;
+  --font-size-body: 16px;
+  --font-size-caption: 12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --radius-input: 4px;
+  --radius-button: 8px;
+  --radius-card: 16px;
+  --radius-section: 24px;
+  --radius-full: 9999px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 64px;
+
+  --opacity-disabled: 0.4;
+  --opacity-overlay: 0.5;
+}
+
+/* Figma Dark mode 值（暖灰系）— 加上 class="dark" 即可啟用 */
+.dark {
+  --color-bg-page: #1c1b18;
+  --color-bg-surface: #2a2723;
+  --color-brand-subtle: #9fe7d8;
+  --color-text-primary: #f5f5f4;
+  --color-text-secondary: #a8a29e;
+  --color-border: #3d3934;
+  --color-success-text: #5fd3a6;
+  --color-warning-text: #f0b46c;
+}
+
+html {
+  font-family: 'Noto Sans TC Variable', 'Noto Sans TC', system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 響應式 ===== */
+@layer components {
+  .page-x {
+    @apply px-4 md:px-8 lg:px-16;
+  }
+}
+
+/* 小螢幕時縮小標題 token，所有用 text-h1 / text-h2 的地方會一起縮 */
+@media (max-width: 767px) {
+  :root {
+    --font-size-h1: 28px;
+    --font-size-h2: 22px;
+  }
+}
