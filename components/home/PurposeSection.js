@@ -11,7 +11,7 @@ export default function PurposeSection() {
           {purposes.map((p) => (
             <li key={p.no} className="last:col-span-2 md:last:col-span-1">
               <Link
-                href="/builder"
+                href={p.blank ? '/builder/?blank=1' : `/requirements/?purpose=${encodeURIComponent(p.purpose)}`}
                 className={`block h-[112px] rounded-button px-4 pt-3 ${p.active ? 'bg-brand-subtle' : 'bg-page'}`}
               >
                 <span className="block text-caption font-bold text-brand">{p.no}</span>

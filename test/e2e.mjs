@@ -30,7 +30,12 @@ const PREFIX = new URL(BASE).pathname.replace(/\/$/, '');
 const path = () => new URL(page.url()).pathname.replace(PREFIX, '') || '/';
 const clickText = async (sel, needle) => {
   const handle = await page.evaluateHandle(
-    (s, n) => [...document.querySelectorAll(s)].find((e) => e.innerText.includes(n)),
+    (s, n) =>
+      [...document.querySelectorAll(s)].find((e) => {
+        if (!e.innerText.includes(n)) return false;
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      }),
     sel,
     needle,
   );
@@ -163,6 +168,39 @@ try {
   await page.goto(`${BASE}/orders/`, { waitUntil: 'networkidle2' });
   await new Promise((r) => setTimeout(r, 400));
   check('重新整理後訂單仍保留', noMatch ? (await text()).includes(noMatch[1]) : false);
+
+  // 13. 首頁用途卡片會自動帶入用途（流程圖：開啟需求填寫視窗，自動帶入用途）
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle2' });
+  await clickText('a', '剪輯 / 創作');
+  check('用途卡片進入需求表單', path() === '/requirements/', path());
+  const prefilled = await page.evaluate(() => {
+    const btns = [...document.querySelectorAll('button')].filter((b) => b.innerText.trim() === '影音剪輯');
+    return btns.length > 0 && btns[0].className.includes('border-brand');
+  });
+  check('需求表單自動帶入「影音剪輯」', prefilled);
+
+  // 14. 自由搭配 → 空白配置單 → 未選齊時擋下確認
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle2' });
+  await clickText('a', '自由搭配');
+  check('自由搭配進入空白配置單', path() === '/builder/' && (await text()).includes('空白配置單'), path());
+  const blankText = await text();
+  check('空白配置顯示 0 / 8', blankText.includes('已完成 0 / 8'), '');
+  check('空白配置零件顯示尚未選擇', blankText.includes('尚未選擇'), '');
+  await clickText('button', '確認我的配置');
+  check('未選齊時跳出提示並留在本頁', (await text()).includes('尚有零件未選擇') && path() === '/builder/', path());
+
+  // 15. 圖3：只顯示相容零件 / 查無符合條件
+  await page.goto(`${BASE}/builder/gpu/`, { waitUntil: 'networkidle2' });
+  await new Promise((r) => setTimeout(r, 300));
+  const listText = () => page.evaluate(() => [...document.querySelectorAll('ul li')].map((l) => l.innerText).join(' '));
+  check('預設只顯示相容零件（不相容的 RTX 5080 不在清單中）', !(await listText()).includes('RTX 5080'), '');
+  await clickText('button', '只顯示相容零件');
+  await new Promise((r) => setTimeout(r, 400));
+  check('關閉相容篩選後清單出現不相容零件', (await listText()).includes('RTX 5080'), '');
+  const search = await page.$('input[placeholder="搜尋品牌、型號或規格…"]');
+  await search.type('不存在的型號');
+  await new Promise((r) => setTimeout(r, 300));
+  check('查無結果時顯示提示', (await text()).includes('查無符合條件的零件'), '');
 } catch (e) {
   check('流程未跑完：' + e.message, false);
 }
