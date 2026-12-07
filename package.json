@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node test/cart.property.mjs 3000",
+    "test:mutation": "node test/mutation.mjs",
+    "test:e2e": "node test/e2e.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-tc": "^5.1.0",
@@ -16,6 +19,7 @@
   "devDependencies": {
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.38",
+    "puppeteer-core": "^23.11.1",
     "tailwindcss": "^3.4.4"
   }
 }

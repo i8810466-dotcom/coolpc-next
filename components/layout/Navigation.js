@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import { navLinks } from '@/lib/data';
+import CartLink from '@/components/layout/CartLink';
 
 /**
  * theme="dark"  → 首頁（深色 Hero 上方）
@@ -28,11 +29,15 @@ export default function Navigation({ theme = 'light', active, ctaLabel = '我的
         </Link>
 
         <nav className="hidden flex-1 gap-10 lg:ml-[40px] lg:flex xl:ml-[166px]">
-          {navLinks.map((l) => (
-            <Link key={l.label} href={l.href} className={`whitespace-nowrap text-body xl:w-[120px] ${linkColor(l.label === active)}`}>
-              {l.label}
-            </Link>
-          ))}
+          {navLinks.map((l) =>
+            l.href === '/cart' ? (
+              <CartLink key={l.label} className={`text-body ${linkColor(l.label === active)}`} />
+            ) : (
+              <Link key={l.label} href={l.href} className={`whitespace-nowrap text-body xl:w-[120px] ${linkColor(l.label === active)}`}>
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
@@ -55,11 +60,15 @@ export default function Navigation({ theme = 'light', active, ctaLabel = '我的
                 dark ? 'border-night-line bg-night-base' : 'border-line bg-surface'
               }`}
             >
-              {navLinks.map((l) => (
-                <Link key={l.label} href={l.href} className={`py-3 text-body ${linkColor(l.label === active)}`}>
-                  {l.label}
-                </Link>
-              ))}
+              {navLinks.map((l) =>
+                l.href === '/cart' ? (
+                  <CartLink key={l.label} className={`py-3 text-body ${linkColor(l.label === active)}`} />
+                ) : (
+                  <Link key={l.label} href={l.href} className={`py-3 text-body ${linkColor(l.label === active)}`}>
+                    {l.label}
+                  </Link>
+                ),
+              )}
             </nav>
           </details>
         </div>
