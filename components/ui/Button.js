@@ -12,12 +12,13 @@ const sizes = {
   sm: 'h-11 px-4',
 };
 
-export default function Button({ href, variant = 'primary', size = 'md', block = false, className = '', children }) {
+export default function Button({ href, onClick, type = 'button', disabled = false, variant = 'primary', size = 'md', block = false, className = '', children }) {
   const cls = [
     'inline-flex items-center justify-center rounded-button font-bold text-body transition-opacity hover:opacity-90',
     variants[variant],
     sizes[size],
     block ? 'w-full' : '',
+    disabled ? 'pointer-events-none opacity-disabled' : '',
     className,
   ].join(' ');
 
@@ -26,7 +27,7 @@ export default function Button({ href, variant = 'primary', size = 'md', block =
       {children}
     </Link>
   ) : (
-    <button type="button" className={cls}>
+    <button type={type} onClick={onClick} disabled={disabled} className={cls}>
       {children}
     </button>
   );

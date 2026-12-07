@@ -52,7 +52,7 @@ export default function ReviewPage() {
         </section>
       </main>
       <Footer />
-      <StickyBar label="總計（含稅）" value="NT$ 49,420" actionLabel="匯出 PDF  ↓" actionHref="/review" />
+      <StickyBar label="總計（含稅）" value="NT$ 49,420" actionLabel="加入購物車  →" actionHref="/cart" />
     </>
   );
 }

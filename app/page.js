@@ -10,7 +10,7 @@ import StartBanner from '@/components/home/StartBanner';
 export default function HomePage() {
   return (
     <>
-      <Navigation theme="dark" active="電腦估價" ctaLabel="開始配電腦  ↗" />
+      <Navigation theme="dark" active="電腦估價" ctaLabel="登入 / 註冊  ↗" ctaHref="/login" />
       <main>
         <Hero />
         <PurposeSection />

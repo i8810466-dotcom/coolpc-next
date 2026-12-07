@@ -1,9 +1,9 @@
 import { workflowSteps } from '@/lib/data';
 
-/** currentStep 為 1–4：之前為 done、等於為 current、之後為 todo */
+/** currentStep 為 1–5：之前為 done、等於為 current、之後為 todo */
 export default function Stepper({ currentStep }) {
   return (
-    <ol className="grid grid-cols-4 gap-2 sm:max-w-[420px] lg:flex lg:max-w-none lg:gap-[116px] lg:pr-[6px] lg:pt-12">
+    <ol className="grid grid-cols-5 gap-2 sm:max-w-[480px] lg:flex lg:max-w-none lg:gap-[72px] lg:pr-[6px] lg:pt-12">
       {workflowSteps.map((label, i) => {
         const n = i + 1;
         const state = n < currentStep ? 'done' : n === currentStep ? 'current' : 'todo';

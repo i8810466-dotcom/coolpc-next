@@ -23,11 +23,11 @@ export default function Hero() {
           一站完成配機與估價，找到真正適合你的效能。
         </p>
         <div className="mt-8 flex flex-wrap gap-4 lg:mt-[52px]">
-          <Button href="/builder" className="w-full sm:w-[204px]">
+          <Button href="/requirements" className="w-full sm:w-[204px]">
             開始配電腦&nbsp;&nbsp;→
           </Button>
-          <Button href="/#builds" variant="outlineDark" className="w-full text-night-strong sm:w-[184px]">
-            查看熱門配置
+          <Button href="/recommended" variant="outlineDark" className="w-full text-night-strong sm:w-[220px]">
+            查看官方推薦組合
           </Button>
         </div>
 

@@ -1,5 +1,6 @@
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import AddBuildButton from '@/components/cart/AddBuildButton';
 
 export default function EstimateExport() {
   return (
@@ -22,7 +23,8 @@ export default function EstimateExport() {
       <p className="mt-2 text-caption text-ink-muted">不含作業系統、周邊與額外服務費用。</p>
 
       <div className="mt-[34px] space-y-4">
-        <Button block>匯出 PDF 估價單&nbsp;&nbsp;↓</Button>
+        <AddBuildButton block />
+        <Button variant="outline" block>匯出 PDF 估價單&nbsp;&nbsp;↓</Button>
         <Button variant="outline" block>
           請客服確認配置&nbsp;&nbsp;↗
         </Button>

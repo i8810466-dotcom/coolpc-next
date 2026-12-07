@@ -1,5 +1,6 @@
 import '@fontsource-variable/noto-sans-tc';
 import './globals.css';
+import { CartProvider } from '@/lib/cart';
 
 export const metadata = {
   title: '原價屋 COOLPC｜自組你的下一台電腦',
@@ -17,7 +18,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="zh-Hant">
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <CartProvider>{children}</CartProvider>
+      </body>
     </html>
   );
 }
